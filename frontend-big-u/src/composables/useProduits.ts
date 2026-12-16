@@ -34,6 +34,7 @@ export function useProduits() {
     try {
       const apiUrl = import.meta.env.VITE_API_URL
       if (!apiUrl?.trim()) throw new Error('VITE_API_URL est absente du fichier .env.')
+
       const baseUrl = apiUrl.trim().replace(/\/+$/, '')
       const response = await fetch(`${baseUrl}/products`, { signal: request.signal })
       if (!response.ok) throw new Error(`Erreur de l'API (${response.status}).`)
@@ -41,6 +42,7 @@ export function useProduits() {
       if (!Array.isArray(data) || !data.every(isProduit)) {
         throw new Error('La réponse de l’API est invalide.')
       }
+
       produits.value = data
     } catch (cause) {
       if (!request.signal.aborted) {
