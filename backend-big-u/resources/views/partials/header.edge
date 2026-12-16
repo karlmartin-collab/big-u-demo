@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} - Magasin</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #172033; background: #f3f5f9; }
+    body { margin: 0; }
+    header { background: #1d3557; color: white; padding: 1rem 2rem; }
+    header a { color: white; margin-right: 1rem; }
+    main { max-width: 1200px; margin: auto; padding: 1.5rem; }
+    section { background: white; margin: 1.5rem 0; padding: 1.25rem; border-radius: .5rem; overflow-x: auto; }
+    h1, h2 { margin-top: 0; }
+    form.inline { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; margin: .5rem 0; }
+    label { display: grid; gap: .25rem; font-size: .9rem; }
+    input, select, button { font: inherit; padding: .45rem; border: 1px solid #aeb8c7; border-radius: .25rem; }
+    input[type=number] { width: 7rem; }
+    button, .button { background: #1d5eab; color: white; border: 0; cursor: pointer; padding: .55rem .8rem; border-radius: .25rem; text-decoration: none; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .55rem; text-align: left; border-bottom: 1px solid #ddd; vertical-align: top; }
+    .hint { color: #526174; font-size: .9rem; }
+    .warning { background: #fff3cd; padding: .75rem; }
+  </style>
+</head>
+<body>
+<header>
+  <strong>Back-office magasin</strong>
+  <nav aria-label="Navigation principale">
+    <a href="/admin#magasin">Magasin</a>
+    <a href="/admin#produits">Produits et stock</a>
+    <a href="/admin#fournisseurs">Fournisseurs</a>
+    <a href="/admin#mercurial">Mercurial</a>
+    <a href="/admin#commandes">Commandes</a>
+  </nav>
+</header>
+<main>

@@ -1,0 +1,21 @@
+meta {
+  name: Définir le stock
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/products/{{productId}}/stock
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "stock": 12
+  }
+}
+
+docs {
+  Définit la quantité totale disponible ; ce n'est pas un mouvement de stock.
+}

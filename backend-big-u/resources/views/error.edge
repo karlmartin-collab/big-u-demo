@@ -1,0 +1,14 @@
+@include('partials/header')
+<section>
+  <h1>Impossible de traiter la demande</h1>
+  <p>{{ message }}</p>
+  @if(messages.length)
+    <ul>
+      @each(detail in messages)
+        <li>{{ detail }}</li>
+      @end
+    </ul>
+  @end
+  <a href="/admin">Retour au back-office</a>
+</section>
+@include('partials/footer')

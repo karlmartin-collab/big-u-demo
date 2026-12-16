@@ -1,0 +1,15 @@
+meta {
+  name: Réceptionner une commande
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/orders/{{orderId}}/receive
+  body: none
+  auth: none
+}
+
+docs {
+  Une commande en attente ne peut être réceptionnée qu'une seule fois. La réception augmente le stock.
+}

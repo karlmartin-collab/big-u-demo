@@ -1,0 +1,33 @@
+meta {
+  name: Créer une commande
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "supplierId": {{supplierId}},
+    "lines": [
+      {
+        "productId": {{productId}},
+        "quantity": 3
+      }
+    ]
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("orderId", String(res.getBody().id));
+  }
+}
+
+docs {
+  Le produit doit figurer dans le mercurial du fournisseur.
+}

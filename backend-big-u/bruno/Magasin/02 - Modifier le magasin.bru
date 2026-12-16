@@ -1,0 +1,17 @@
+meta {
+  name: Modifier le magasin
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/store
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Mon magasin"
+  }
+}
