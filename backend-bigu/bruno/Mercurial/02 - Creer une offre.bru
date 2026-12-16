@@ -1,0 +1,30 @@
+meta {
+  name: Créer une offre
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/offers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "supplierId": {{supplierId}},
+    "productId": {{productId}},
+    "reference": "CHOC-001",
+    "priceCents": 725
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("offerId", String(res.getBody().id));
+  }
+}
+
+docs {
+  Le prix est indiqué en centimes d'euro. Le produit et la référence doivent être uniques pour ce fournisseur.
+}

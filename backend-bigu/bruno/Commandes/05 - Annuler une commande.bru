@@ -1,0 +1,15 @@
+meta {
+  name: Annuler une commande
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/orders/{{orderId}}/cancel
+  body: none
+  auth: none
+}
+
+docs {
+  L'annulation et la réception sont exclusives. Créer une autre commande en attente pour tester cette action.
+}
