@@ -29,11 +29,22 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 npm install
 ```
 
+Configure `API_URL` in `src/.env` (see `src/.env.example`). It must point to the API base
+URL, for example `http://localhost:3333/api/v1` for the local backend. The products page
+requests `${API_URL}/products`. Restart Vite after changing the file. This URL is embedded
+in the frontend and must not contain secrets.
+
+The interface uses Vuetify, registered in `src/main.ts` with its global styles and theme.
+
 ### Compile and Hot-Reload for Development
 
 ```sh
 npm run dev
 ```
+
+The PWA manifest and service worker are enabled in development on localhost (or HTTPS).
+Vite's development service worker does not precache the complete application, so use
+`npm run build` followed by `npm run preview` to test a production offline reload.
 
 ### Type-Check, Compile and Minify for Production
 
